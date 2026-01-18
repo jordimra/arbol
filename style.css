@@ -1,0 +1,166 @@
+/* === ESTILOS BASE === */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+/* --- UTILIDADES (CRUCIAL PARA EL LOADING) --- */
+.hidden {
+    display: none !important;
+}
+
+.main-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Contenedor principal */
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    min-height: 400px;
+}
+
+h2 {
+    margin-top: 0;
+    color: #2c3e50;
+    border-bottom: 2px solid #f0f2f5;
+    padding-bottom: 15px;
+}
+
+/* === CABECERA GLOBAL === */
+.global-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.app-title { margin: 0; font-size: 1.5em; color: #2c3e50; }
+.actions { display: flex; align-items: center; }
+
+.tool-btn {
+    font-size: 14px; padding: 8px 15px; margin-left: 10px;
+    border-radius: 4px; border: none; cursor: pointer; color: white;
+    transition: background-color 0.2s;
+}
+#btnImport { background-color: #8e44ad; }
+#btnImport:hover { background-color: #732d91; }
+#btnExport { background-color: #e67e22; }
+#btnExport:hover { background-color: #d35400; }
+
+/* === BARRA DE PROGRESO === */
+.progress-bar {
+    display: flex; justify-content: space-between; margin-bottom: 20px;
+}
+
+.step-indicator {
+    flex: 1; text-align: center; padding: 10px;
+    background: #e0e0e0; margin-right: 5px; border-radius: 4px;
+    color: #777; font-weight: bold; font-size: 0.9em;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.step-indicator:hover { background-color: #d5d5d5; }
+.step-indicator:last-child { margin-right: 0; }
+.step-indicator.active { background-color: #3498db; color: white; cursor: default; }
+
+/* === VISTAS Y AVISOS === */
+.view-section {
+    /* Por defecto visible, si tiene la clase hidden se oculta por la regla de arriba */
+}
+
+/* Animación de entrada */
+.view-section.active {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CAJA DE AVISO */
+.warning-box {
+    background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba;
+    padding: 20px; border-radius: 6px; text-align: center; margin-top: 20px;
+}
+.warning-box h3 { margin-top: 0; }
+
+/* LOADING ESTILIZADO */
+#loading {
+    text-align: center;
+    padding: 20px;
+    color: #3498db;
+    font-weight: bold;
+    font-size: 1.1em;
+    background: #f8f9fa;
+    margin: 20px 0;
+    border-radius: 6px;
+    border: 1px dashed #3498db;
+}
+
+/* === FORMULARIOS === */
+input[type="text"], select {
+    width: 100%; padding: 12px; margin-bottom: 15px;
+    border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
+}
+
+.instance-row {
+    display: flex; gap: 10px; align-items: center; margin-bottom: 8px;
+    background: #fafafa; padding: 8px; border: 1px solid #eee; border-radius: 4px;
+}
+.instance-id { font-weight: bold; min-width: 30px; color: #999; text-align: center; }
+.delete-btn {
+    background-color: #e74c3c; color: white; border: none;
+    width: 35px; height: 35px; cursor: pointer; border-radius: 4px;
+    font-weight: bold; display: flex; align-items: center; justify-content: center;
+}
+.delete-btn:hover { background-color: #c0392b; }
+
+/* === BOTONES === */
+.nav-buttons {
+    margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; display: flex;
+}
+.nav-buttons.right { justify-content: flex-end; }
+.nav-buttons.left { justify-content: flex-start; }
+.nav-buttons.split { justify-content: space-between; }
+
+button.primary-btn, button.secondary-btn, button.text-btn {
+    cursor: pointer; font-size: 16px; border-radius: 4px;
+    padding: 10px 20px; border: none; transition: 0.2s;
+}
+.primary-btn { background-color: #3498db; color: white; }
+.primary-btn:hover { background-color: #2980b9; }
+.secondary-btn { background-color: #ecf0f1; color: #333; border: 1px solid #ddd; }
+.secondary-btn:hover { background-color: #bdc3c7; }
+.text-btn { background-color: transparent; color: #7f8c8d; }
+.text-btn:hover { color: #333; text-decoration: underline; }
+
+/* === RESULTADOS === */
+.calculation-step {
+    background: #fff; border: 1px solid #ddd; margin-bottom: 15px;
+    padding: 15px; border-radius: 6px; border-left: 4px solid #3498db;
+}
+.step-title { font-size: 1.1em; margin-bottom: 10px; color: #34495e; }
+.calc-table { width: 100%; border-collapse: collapse; font-size: 0.9em; margin-top: 10px; }
+.calc-table th { background-color: #f8f9fa; padding: 8px; text-align: left; color: #2c3e50; border-bottom: 2px solid #eee; }
+.calc-table td { padding: 8px; border-bottom: 1px solid #eee; }
+.calc-table tr.winner { background-color: #e8f6f3; font-weight: bold; border-left: 3px solid #27ae60; }
+.calc-table tr.winner td { color: #27ae60; }
+.control-panel { background: #eef2f7; padding: 20px; border-radius: 6px; margin-bottom: 20px; border: 1px solid #dde1e6; }
+
+/* === ÁRBOL === */
+.tree-display { margin-top: 10px; overflow-x: auto; }
+ul.tree, ul.tree ul { list-style: none; margin: 0; padding: 0; }
+ul.tree ul { margin-left: 20px; border-left: 1px solid #ccc; padding-left: 10px; }
+ul.tree li { margin: 8px 0; padding: 0; position: relative; }
+ul.tree li::before { content: ""; position: absolute; top: 10px; left: -10px; border-top: 1px solid #ccc; width: 10px; height: 0; }
+.leaf-label { color: #27ae60; font-weight: bold; background: #e8f6f3; padding: 2px 6px; border-radius: 4px; }
