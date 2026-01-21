@@ -234,10 +234,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['ajax_action'])) {
     <div class="container">
         <section id="view-1" class="view-section active">
             <h2>Paso 1: Definición de Variables</h2>
-            <p>Introduce los nombres de las columnas separados por comas. La última columna se considerará la clase.</p>
+            <p>Introduce los nombres de las columnas separados por comas. La primera columna se considerará la clase.</p>
             
-            <label for="colsInput">Columnas (Atributos + Clase):</label>
-            <input type="text" id="colsInput" placeholder="Ej: X1, X2, X3, Clase">
+            <label for="colsInput">Columnas (Clase + Atributos):</label>
+            <input type="text" id="colsInput" placeholder="Ej: Clase, X1, X2, X3">
             
             <div class="nav-buttons right">
                 <button type="button" id="btnGoTo2" class="primary-btn">Siguiente &rarr;</button>
